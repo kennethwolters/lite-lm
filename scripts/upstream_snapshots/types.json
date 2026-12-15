@@ -249,6 +249,39 @@
         "vertex_location"
       ]
     },
+    "CostMapCapabilityInfo": {
+      "bases": [
+        "TypedDict"
+      ],
+      "fields": [
+        "supported_modalities",
+        "supported_output_modalities",
+        "supported_regions",
+        "supports_all_json_schema_keywords",
+        "supports_bedrock_chat_completions_minimal_reasoning_effort",
+        "supports_bedrock_converse_reasoning_effort_block",
+        "supports_bedrock_converse_tool_result_images",
+        "supports_bedrock_invoke_messages",
+        "supports_bedrock_invoke_prompt",
+        "supports_bedrock_runtime_chat_completions_inline_reasoning",
+        "supports_bedrock_runtime_chat_completions_response_format",
+        "supports_bedrock_runtime_chat_completions_tools_with_reasoning",
+        "supports_bedrock_tool_cache_point",
+        "supports_continuous_language_detection",
+        "supports_embedding_dimensions",
+        "supports_fast_mode",
+        "supports_forced_tool_use",
+        "supports_image_input",
+        "supports_logit_bias",
+        "supports_logprobs",
+        "supports_multimodal",
+        "supports_parallel_tool_use_config",
+        "supports_search_tools_with_functions",
+        "supports_speed",
+        "supports_stop_sequences",
+        "supports_tool_schema_defs"
+      ]
+    },
     "CostPerToken": {
       "bases": [
         "TypedDict"
@@ -819,7 +852,8 @@
     },
     "ModelInfo": {
       "bases": [
-        "ModelInfoBase"
+        "ModelInfoBase",
+        "CostMapCapabilityInfo"
       ],
       "fields": [
         "supported_openai_params"
@@ -1192,10 +1226,12 @@
         "supports_box_questions",
         "supports_computer_use",
         "supports_continuation",
+        "supports_embedding_dimensions",
         "supports_embedding_image_input",
         "supports_function_calling",
         "supports_image_size",
         "supports_legacy_thinking",
+        "supports_logprobs",
         "supports_low_reasoning_effort",
         "supports_max_reasoning_effort",
         "supports_media_in_tool_response",
@@ -1662,6 +1698,7 @@
         "model_map_information",
         "model_parameters",
         "prompt_tokens",
+        "recovered_provider_errors",
         "request_model_access_groups",
         "request_tags",
         "requester_ip_address",
@@ -1720,6 +1757,18 @@
         "prompt_id",
         "prompt_integration",
         "prompt_variables"
+      ]
+    },
+    "StandardLoggingRecoveredProviderError": {
+      "bases": [
+        "TypedDict"
+      ],
+      "fields": [
+        "attempt",
+        "error_message",
+        "error_type",
+        "status_code",
+        "trigger"
       ]
     },
     "StandardLoggingRoutingDecision": {
